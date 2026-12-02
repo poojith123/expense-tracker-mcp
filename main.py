@@ -1,27 +1,10 @@
-# import random
-# from fastmcp import FastMCP
-
-# mcp = FastMCP(name="Demo Server")
-
-# @mcp.tool
-# def roll_dice(n_dice: int = 1) -> list[int]:
-#     """Roll n_dice 6-sided dice and return the results."""
-#     return [random.randint(1, 6) for _ in range(n_dice)]
-
-# def add_numbers(a: float, b: float) -> float:
-#     """Add two numbers together."""
-#     return a+b
-
-# if __name__ == '__main__':
-#     mcp.run()
-
-#================================================================================
-
 from fastmcp import FastMCP
 import os
 import sqlite3
+import tempfile
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "expenses.db")
+# Writable location (override with an env var, e.g. a mounted volume)
+DB_PATH = os.environ.get("DB_PATH", os.path.join(tempfile.gettempdir(), "expenses.db"))
 CATEGORIES_PATH = os.path.join(os.path.dirname(__file__), "categories.json")
 
 mcp = FastMCP("ExpenseTracker")
@@ -97,4 +80,4 @@ def categories():
         return f.read()
 
 if __name__ == "__main__":
-    mcp.run(transport='http', host="0.0.0.0", port="8000")
+    mcp.run(transport='http', host="0.0.0.0", port=8000)
