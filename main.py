@@ -3,9 +3,11 @@ import asyncio
 import os
 import sqlite3
 import aiosqlite
+import tempfile
 
 BASE_DIR = os.path.dirname(__file__)
-DB_PATH = os.environ.get("DB_PATH", "/data/expenses.db")  # writable path
+# Writable location (override with an env var, e.g. a mounted volume)
+DB_PATH = os.environ.get("DB_PATH", os.path.join(tempfile.gettempdir(), "expenses.db"))
 CATEGORIES_PATH = os.path.join(BASE_DIR, "categories.json")
 
 mcp = FastMCP("ExpenseTracker")
